@@ -1,0 +1,46 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Products catalog: readable by anyone, modifiable by authenticated accounts
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // User profile and sub-collections
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      // User cloud cart sub-collection
+      match /cart/{cartItemId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      // User orders sub-collection
+      match /orders/{orderId} {
+        allow read, create, update: if isOwner(userId);
+        allow delete: if false;
+      }
+
+      // User wishlist sub-collection
+      match /wishlist/{wishlistId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Default deny for anything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

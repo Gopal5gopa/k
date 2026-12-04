@@ -1,0 +1,6 @@
+{
+  "name": "KICKCULTURE - Mobile E-Commerce",
+  "description": "Cross-platform mobile e-commerce experience featuring sneaker & streetwear collections, cloud-synchronized cart, secure Firebase authentication, and order tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
